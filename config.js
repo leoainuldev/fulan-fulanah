@@ -56,6 +56,8 @@ const WEDDING_DATA = {
     },
   },
 
+  gallery: [],
+
   // Hadiah & Rekening
   gift: {
     bankName: "BCA",
@@ -75,4 +77,10 @@ const WEDDING_DATA = {
     guestBookUrl:
       "https://script.google.com/macros/s/AKfycbxyvv-TqJ0se7mYLm31HsBi7L71UOZeAlzZfBDagKNW70xgvRhDEIcRQOzBiLIolCo/exec",
   },
+
+  // Data Galeri Foto
+  gallery: [
+    // "foto1.jpg",
+    // "foto2.jpg"
+  ],
 };

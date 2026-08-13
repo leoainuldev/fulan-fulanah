@@ -724,14 +724,16 @@
         document.getElementById("map-iframe").src = d.event.map.iframeSrc;
         document.getElementById("map-button").href = d.event.map.buttonLink;
 
-        // Inject Gallery
+        // Inject Gallery (Kini aman dari error jika data kosong)
         const galleryContainer = document.getElementById("gallery-container");
-        d.gallery.forEach((imgSrc, index) => {
-          galleryContainer.innerHTML += `
-            <div class="gallery-item" data-aos="${index % 2 === 0 ? "fade-right" : "fade-left"}">
-              <img src="${imgSrc}" class="gallery-img"/>
-            </div>`;
-        });
+        if (d.gallery && Array.isArray(d.gallery)) {
+          d.gallery.forEach((imgSrc, index) => {
+            galleryContainer.innerHTML += `
+              <div class="gallery-item" data-aos="${index % 2 === 0 ? "fade-right" : "fade-left"}">
+                <img src="${imgSrc}" class="gallery-img"/>
+              </div>`;
+          });
+        }
 
         // Inject Bank
         document.getElementById("bank-logo").src = d.gift.bankLogo;
@@ -828,12 +830,8 @@
         setTimeout(() => (alertBox.style.display = "none"), 2500);
       }
 
-      // --- DINDING DOA (GUEST BOOK) TERINTEGRASI GOOGLE SHEETS ---
-
       function loadWishes() {
         const wishesContainer = document.getElementById("wishes-container");
-
-        // Cek apakah elemen ada sebelum memproses
         if (!wishesContainer) return;
 
         wishesContainer.innerHTML =
@@ -850,7 +848,6 @@
             }
 
             data.forEach((wish) => {
-              // Format tanggal
               const dateObj = new Date(wish.timestamp);
               const dateStr = dateObj.toLocaleDateString("id-ID", {
                 day: "numeric",
@@ -882,7 +879,6 @@
         const nameInput = document.getElementById("wish-name");
         const textInput = document.getElementById("wish-text");
 
-        // Gunakan event.target jika tombol diklik, atau cari elemen tombolnya
         const submitBtn =
           event.currentTarget ||
           document.querySelector("button[onclick='submitWish()']");
@@ -897,18 +893,15 @@
           return;
         }
 
-        // Ubah tampilan tombol menjadi loading
         const originalText = submitBtn.innerHTML;
         submitBtn.innerHTML = "Mengirim Ucapan...";
         submitBtn.disabled = true;
         submitBtn.classList.add("opacity-50", "cursor-not-allowed");
 
-        // Siapkan data untuk dikirim
         const formData = new URLSearchParams();
         formData.append("nama", nameInput.value.trim());
         formData.append("ucapan", textInput.value.trim());
 
-        // Kirim data ke Google Sheets
         fetch(WEDDING_DATA.api.guestBookUrl, {
           method: "POST",
           body: formData,
@@ -921,7 +914,7 @@
             showToast("Ucapan Anda berhasil dikirim!");
             nameInput.value = "";
             textInput.value = "";
-            loadWishes(); // Segarkan daftar ucapan secara otomatis
+            loadWishes();
           })
           .catch((error) => {
             console.error("Peringatan Jaringan:", error);
@@ -931,7 +924,6 @@
             setTimeout(loadWishes, 1500);
           })
           .finally(() => {
-            // Kembalikan tombol seperti semula
             submitBtn.innerHTML = originalText;
             submitBtn.disabled = false;
             submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
@@ -942,7 +934,7 @@
         const name = document.getElementById("rsvp-name").value;
         const status = document.getElementById("rsvp-status").value;
         const message = document.getElementById("rsvp-message").value;
-        const phone = WEDDING_DATA.contact.whatsappNumber; // Nomor diambil dari config
+        const phone = WEDDING_DATA.contact.whatsappNumber;
 
         if (!name) return showToast("Silakan isi nama Anda terlebih dahulu");
         const text = `Halo, saya ${name}.%0A%0AStatus: *${status}*%0A%0APesan: ${message || "-"}`;
@@ -957,7 +949,7 @@
       }
 
       document.addEventListener("DOMContentLoaded", () => {
-        initData(); // Panggil fungsi perakit data!
+        initData();
         const guestName = getGuestName();
         document.getElementById("guest-name-display").innerText = guestName;
         if (document.getElementById("rsvp-name"))
