@@ -4,10 +4,10 @@ const WEDDING_DATA = {
   audio: "wedding-nasheed.mp3",
 
   theme: {
-    primary: "#cf0000", // Warna utama (Contoh: Emas)
-    secondary: "#001aff", // Warna aksen/gelap (Contoh: Coklat)
-    background: "#fdfbf7", // Warna latar belakang (Contoh: Krem terang)
-    text: "#1cf000", // Warna teks utama
+    primary: "#f80505", // Warna utama (Contoh: Emas)
+    secondary: "#5fbdfc", // Warna aksen/gelap (Contoh: Coklat)
+    background: "#c2c1c1", // Warna latar belakang (Contoh: Krem terang)
+    text: "#1d04ff", // Warna teks utama
   },
 
   // Data Mempelai Pria
