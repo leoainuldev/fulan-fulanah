@@ -4,10 +4,10 @@ const WEDDING_DATA = {
   audio: "wedding-nasheed.mp3",
 
   theme: {
-    primary: "#f80505", // Warna utama (Contoh: Emas)
-    secondary: "#5fbdfc", // Warna aksen/gelap (Contoh: Coklat)
-    background: "#c2c1c1", // Warna latar belakang (Contoh: Krem terang)
-    text: "#1d04ff", // Warna teks utama
+    primary: "#314081", // Warna utama
+    secondary: "#0071bd", // Warna aksen/gelap
+    background: "#e0e0e0", // Warna latar belakang
+    text: "#000000", // Warna teks utama
   },
 
   // Data Mempelai Pria
@@ -56,7 +56,7 @@ const WEDDING_DATA = {
     },
   },
 
-  gallery: [],
+  gallery: ["fulan.png", "fulanah.png", "fulan.png", "fulanah.png"],
 
   // Hadiah & Rekening
   gift: {
@@ -77,10 +77,4 @@ const WEDDING_DATA = {
     guestBookUrl:
       "https://script.google.com/macros/s/AKfycbxyvv-TqJ0se7mYLm31HsBi7L71UOZeAlzZfBDagKNW70xgvRhDEIcRQOzBiLIolCo/exec",
   },
-
-  // Data Galeri Foto
-  gallery: [
-    // "foto1.jpg",
-    // "foto2.jpg"
-  ],
 };
