@@ -119,24 +119,37 @@
                 <code id="link-preview"></code>
               </div>
 
-              <div class="flex gap-2">
+              <div class="flex flex-col gap-2">
                 <button
-                  onclick="copyLink()"
-                  class="flex-1 bg-stone-800 text-white font-bold py-3 rounded-xl hover:bg-black transition-all flex items-center justify-center gap-2"
+                  onclick="saveGuest()"
+                  id="save-guest-btn"
+                  class="w-full brand-gradient text-white font-bold py-3 rounded-xl hover:opacity-90 transition-all"
                 >
-                  Salin Link
+                  Simpan Tamu
                 </button>
-                <button
-                  onclick="shareWA()"
-                  class="bg-green-500 text-white p-3 rounded-xl hover:bg-green-600 transition-all shadow-md hover:shadow-lg"
-                  title="Kirim ke WhatsApp"
-                >
-                  <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                    <path
-                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
-                    />
-                  </svg>
-                </button>
+                <div class="flex gap-2">
+                  <button
+                    onclick="copyLink()"
+                    class="flex-1 bg-stone-800 text-white font-bold py-3 rounded-xl hover:bg-black transition-all flex items-center justify-center gap-2"
+                  >
+                    Salin Link
+                  </button>
+                  <button
+                    onclick="shareWA()"
+                    class="bg-green-500 text-white p-3 rounded-xl hover:bg-green-600 transition-all shadow-md hover:shadow-lg"
+                    title="Kirim ke WhatsApp"
+                  >
+                    <svg
+                      class="w-6 h-6"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                      />
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -182,6 +195,205 @@
         </div>
       </div>
 
+      <!-- DAFTAR TAMU -->
+      <div
+        class="mt-8 bg-white p-8 rounded-3xl shadow-sm border border-stone-200"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6"
+        >
+          <h2 class="text-xl font-semibold brand-text flex items-center gap-2">
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4-4 4 4 0 004 4zm6-4a4 4 0 11-8 0 4 4 0 018 0z"
+              />
+            </svg>
+            Daftar Tamu
+            <span
+              id="guest-count"
+              class="text-xs font-normal text-stone-400 bg-stone-100 px-2 py-1 rounded-full"
+              >0</span
+            >
+          </h2>
+          <div class="flex gap-2">
+            <input
+              type="text"
+              id="guest-search"
+              placeholder="Cari nama tamu..."
+              oninput="renderGuestTable()"
+              class="border border-stone-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#c5a059] focus:border-[#c5a059] outline-none w-full md:w-64"
+            />
+            <button
+              onclick="loadGuests()"
+              title="Muat ulang"
+              class="shrink-0 border border-stone-200 rounded-xl px-3 py-2 hover:bg-stone-50 transition-all"
+            >
+              <svg
+                class="w-5 h-5 text-stone-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="guest-table-wrapper" class="overflow-x-auto">
+          <p id="guest-loading" class="text-center text-sm text-stone-400 py-8">
+            Memuat daftar tamu...
+          </p>
+          <table id="guest-table" class="w-full text-sm hidden">
+            <thead>
+              <tr
+                class="text-left text-xs uppercase tracking-wider text-stone-400 border-b border-stone-100"
+              >
+                <th class="py-3 pr-4">Nama</th>
+                <th class="py-3 pr-4">Link</th>
+                <th class="py-3 pr-4">Status</th>
+                <th class="py-3 pr-4 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="guest-table-body"></tbody>
+          </table>
+          <p
+            id="guest-empty"
+            class="hidden text-center text-sm text-stone-400 py-8"
+          >
+            Belum ada tamu yang disimpan.
+          </p>
+        </div>
+      </div>
+
+      <!-- REKAP RSVP -->
+      <div
+        class="mt-8 bg-white p-8 rounded-3xl shadow-sm border border-stone-200"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6"
+        >
+          <h2 class="text-xl font-semibold brand-text flex items-center gap-2">
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
+            </svg>
+            Rekap RSVP
+          </h2>
+          <div class="flex gap-2">
+            <input
+              type="text"
+              id="rsvp-search"
+              placeholder="Cari nama..."
+              oninput="renderRSVPTable()"
+              class="border border-stone-200 rounded-xl px-4 py-2 text-sm focus:ring-2 focus:ring-[#c5a059] focus:border-[#c5a059] outline-none w-full md:w-64"
+            />
+            <button
+              onclick="loadRSVP()"
+              title="Muat ulang"
+              class="shrink-0 border border-stone-200 rounded-xl px-3 py-2 hover:bg-stone-50 transition-all"
+            >
+              <svg
+                class="w-5 h-5 text-stone-500"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- KARTU RINGKASAN -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div
+            class="bg-stone-50 border border-stone-200 rounded-2xl p-4 text-center"
+          >
+            <p class="text-2xl font-bold brand-text" id="rsvp-total">0</p>
+            <p
+              class="text-xs text-stone-400 font-semibold uppercase tracking-wider mt-1"
+            >
+              Total
+            </p>
+          </div>
+          <div
+            class="bg-green-50 border border-green-100 rounded-2xl p-4 text-center"
+          >
+            <p class="text-2xl font-bold text-green-600" id="rsvp-hadir">0</p>
+            <p
+              class="text-xs text-green-500 font-semibold uppercase tracking-wider mt-1"
+            >
+              Hadir
+            </p>
+          </div>
+          <div
+            class="bg-red-50 border border-red-100 rounded-2xl p-4 text-center"
+          >
+            <p class="text-2xl font-bold text-red-500" id="rsvp-tidak-hadir">
+              0
+            </p>
+            <p
+              class="text-xs text-red-400 font-semibold uppercase tracking-wider mt-1"
+            >
+              Tidak Hadir
+            </p>
+          </div>
+        </div>
+
+        <div id="rsvp-table-wrapper" class="overflow-x-auto">
+          <p id="rsvp-loading" class="text-center text-sm text-stone-400 py-8">
+            Memuat data RSVP...
+          </p>
+          <table id="rsvp-table" class="w-full text-sm hidden">
+            <thead>
+              <tr
+                class="text-left text-xs uppercase tracking-wider text-stone-400 border-b border-stone-100"
+              >
+                <th class="py-3 pr-4">Nama</th>
+                <th class="py-3 pr-4">Status</th>
+                <th class="py-3 pr-4">Pesan</th>
+                <th class="py-3 pr-4">Waktu</th>
+              </tr>
+            </thead>
+            <tbody id="rsvp-table-body"></tbody>
+          </table>
+          <p
+            id="rsvp-empty"
+            class="hidden text-center text-sm text-stone-400 py-8"
+          >
+            Belum ada tamu yang konfirmasi kehadiran.
+          </p>
+        </div>
+      </div>
+
       <footer
         class="mt-12 text-center text-xs text-stone-400 tracking-widest font-semibold"
       >
@@ -195,7 +407,15 @@
           const coupleNames = `${WEDDING_DATA.groom.nickname} & ${WEDDING_DATA.bride.nickname}`;
           document.getElementById("admin-title").innerText = `${coupleNames}`;
         }
+        loadGuests();
+        loadRSVP();
       });
+
+      // savedGuestId melacak apakah tamu yang sedang di-preview
+      // sudah tersimpan di sheet (dan ID-nya), supaya WA/Salin tidak
+      // membuat duplikat entri saat diklik berkali-kali.
+      let savedGuestId = null;
+      let guestList = [];
 
       function getBaseUrl() {
         const currentUrl = window.location.origin + window.location.pathname;
@@ -206,6 +426,8 @@
         const input = document.getElementById("guest-input");
         const previewArea = document.getElementById("preview-area");
         const linkPreview = document.getElementById("link-preview");
+
+        savedGuestId = null; // nama berubah = dianggap tamu baru
 
         if (input.value.trim() !== "") {
           const formattedName = encodeURIComponent(input.value.trim()).replace(
@@ -222,33 +444,393 @@
 
       function copyLink() {
         const linkText = document.getElementById("link-preview").innerText;
-        const tempInput = document.createElement("input");
-        tempInput.value = linkText;
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        document.execCommand("copy");
-        document.body.removeChild(tempInput);
 
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(linkText)
+            .then(() => showAlert("Link berhasil disalin!"))
+            .catch(() => fallbackCopyLink(linkText));
+        } else {
+          fallbackCopyLink(linkText);
+        }
+      }
+
+      function fallbackCopyLink(linkText) {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = linkText;
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.focus();
+        tempInput.select();
+        try {
+          document.execCommand("copy");
+          showAlert("Link berhasil disalin!");
+        } catch (e) {
+          showAlert("Gagal menyalin. Silakan salin manual.");
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      function showAlert(message) {
         const alertBox = document.getElementById("custom-alert");
+        alertBox.innerText = message;
         alertBox.style.display = "block";
         setTimeout(() => (alertBox.style.display = "none"), 2000);
+      }
+
+      // ============ MANAJEMEN TAMU ============
+
+      function apiUrl() {
+        if (typeof WEDDING_DATA === "undefined" || !WEDDING_DATA.api) {
+          console.error("WEDDING_DATA.api.guestBookUrl tidak ditemukan");
+          return null;
+        }
+        return WEDDING_DATA.api.guestBookUrl;
+      }
+
+      function loadGuests() {
+        const url = apiUrl();
+        const loadingEl = document.getElementById("guest-loading");
+        const tableEl = document.getElementById("guest-table");
+        const emptyEl = document.getElementById("guest-empty");
+
+        if (!url) return;
+
+        loadingEl.classList.remove("hidden");
+        tableEl.classList.add("hidden");
+        emptyEl.classList.add("hidden");
+
+        fetch(`${url}?action=getGuests`)
+          .then((res) => res.json())
+          .then((data) => {
+            guestList = Array.isArray(data) ? data : [];
+            renderGuestTable();
+          })
+          .catch((err) => {
+            console.error("Gagal memuat daftar tamu:", err);
+            loadingEl.innerText = "Gagal memuat daftar tamu. Coba muat ulang.";
+          });
+      }
+
+      function renderGuestTable() {
+        const loadingEl = document.getElementById("guest-loading");
+        const tableEl = document.getElementById("guest-table");
+        const emptyEl = document.getElementById("guest-empty");
+        const bodyEl = document.getElementById("guest-table-body");
+        const countEl = document.getElementById("guest-count");
+        const searchTerm = (document.getElementById("guest-search").value || "")
+          .trim()
+          .toLowerCase();
+
+        loadingEl.classList.add("hidden");
+        countEl.innerText = guestList.length;
+
+        const filtered = guestList.filter((g) =>
+          (g.nama || "").toLowerCase().includes(searchTerm),
+        );
+
+        if (filtered.length === 0) {
+          tableEl.classList.add("hidden");
+          emptyEl.classList.remove("hidden");
+          emptyEl.innerText =
+            guestList.length === 0
+              ? "Belum ada tamu yang disimpan."
+              : "Tidak ada tamu yang cocok dengan pencarian.";
+          return;
+        }
+
+        emptyEl.classList.add("hidden");
+        tableEl.classList.remove("hidden");
+        bodyEl.innerHTML = "";
+
+        filtered.forEach((guest) => {
+          const isSent = guest.status === "Terkirim";
+          const row = document.createElement("tr");
+          row.className = "border-b border-stone-50 last:border-0";
+          row.innerHTML = `
+            <td class="py-3 pr-4 font-medium text-stone-700">${escapeHtml(guest.nama)}</td>
+            <td class="py-3 pr-4 text-stone-400 max-w-[200px] truncate">${escapeHtml(guest.link)}</td>
+            <td class="py-3 pr-4">
+              <span class="text-xs font-semibold px-2 py-1 rounded-full ${
+                isSent
+                  ? "bg-green-50 text-green-600"
+                  : "bg-amber-50 text-amber-600"
+              }">${isSent ? "Terkirim" : "Belum Kirim"}</span>
+            </td>
+            <td class="py-3 pr-4 text-right whitespace-nowrap">
+              <button onclick="copyGuestLink('${guest.link}')" title="Salin link" class="text-stone-400 hover:text-stone-800 p-1">
+                <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+              </button>
+              <button onclick="sendGuestWA('${guest.id}', '${escapeJs(guest.nama)}', '${guest.link}')" title="Kirim WhatsApp" class="text-green-500 hover:text-green-700 p-1">
+                <svg class="w-4 h-4 inline" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              </button>
+              <button onclick="deleteGuestRow('${guest.id}')" title="Hapus" class="text-red-400 hover:text-red-600 p-1">
+                <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </td>
+          `;
+          bodyEl.appendChild(row);
+        });
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement("div");
+        div.innerText = str || "";
+        return div.innerHTML;
+      }
+
+      function escapeJs(str) {
+        return (str || "").replace(/'/g, "\\'");
+      }
+
+      function saveGuest() {
+        const url = apiUrl();
+        const nameInput = document.getElementById("guest-input");
+        const linkText = document.getElementById("link-preview").innerText;
+        const btn = document.getElementById("save-guest-btn");
+
+        if (!url || !nameInput.value.trim() || !linkText) return;
+        if (savedGuestId) {
+          showAlert("Tamu ini sudah tersimpan.");
+          return;
+        }
+
+        const originalText = btn.innerText;
+        btn.innerText = "Menyimpan...";
+        btn.disabled = true;
+
+        const formData = new URLSearchParams();
+        formData.append("action", "addGuest");
+        formData.append("nama", nameInput.value.trim());
+        formData.append("link", linkText);
+
+        fetch(url, {
+          method: "POST",
+          body: formData,
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        })
+          .then((res) => res.json())
+          .then((result) => {
+            savedGuestId = result.id || null;
+            showAlert("Tamu berhasil disimpan!");
+            loadGuests();
+          })
+          .catch((err) => {
+            console.error("Gagal menyimpan tamu:", err);
+            showAlert("Gagal menyimpan. Periksa koneksi.");
+          })
+          .finally(() => {
+            btn.innerText = originalText;
+            btn.disabled = false;
+          });
+      }
+
+      function copyGuestLink(link) {
+        copyLinkText(link);
+      }
+
+      function copyLinkText(link) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(link)
+            .then(() => showAlert("Link berhasil disalin!"))
+            .catch(() => fallbackCopyLink(link));
+        } else {
+          fallbackCopyLink(link);
+        }
+      }
+
+      function buildWaMessage(guestName, link) {
+        let coupleNames = "Kami";
+        if (typeof WEDDING_DATA !== "undefined") {
+          coupleNames = `${WEDDING_DATA.groom.nickname} & ${WEDDING_DATA.bride.nickname}`;
+        }
+        return `Bismillahirahmanirrahim.\n\nYth. ${guestName},\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami:\n\n*${coupleNames}*\n\nBerikut link undangan digital kami untuk rincian acara:\n${link}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.\n\nTerima kasih.`;
       }
 
       function shareWA() {
         const linkText = document.getElementById("link-preview").innerText;
         const guestName = document.getElementById("guest-input").value;
-
-        let coupleNames = "Kami";
-        if (typeof WEDDING_DATA !== "undefined") {
-          coupleNames = `${WEDDING_DATA.groom.nickname} & ${WEDDING_DATA.bride.nickname}`;
-        }
-
-        const message = `Bismillahirahmanirrahim.\n\nYth. ${guestName},\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara pernikahan kami:\n\n*${coupleNames}*\n\nBerikut link undangan digital kami untuk rincian acara:\n${linkText}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir memberikan doa restu.\n\nTerima kasih.`;
+        const message = buildWaMessage(guestName, linkText);
 
         window.open(
           `https://wa.me/?text=${encodeURIComponent(message)}`,
           "_blank",
         );
+
+        if (savedGuestId) {
+          updateGuestStatus(savedGuestId, "Terkirim");
+        } else {
+          // Belum tersimpan sama sekali -> simpan langsung dengan status Terkirim
+          const url = apiUrl();
+          if (!url || !guestName.trim() || !linkText) return;
+          const formData = new URLSearchParams();
+          formData.append("action", "addGuest");
+          formData.append("nama", guestName.trim());
+          formData.append("link", linkText);
+          formData.append("status", "Terkirim");
+          fetch(url, {
+            method: "POST",
+            body: formData,
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          })
+            .then((res) => res.json())
+            .then((result) => {
+              savedGuestId = result.id || null;
+              loadGuests();
+            })
+            .catch((err) => console.error("Gagal menyimpan tamu:", err));
+        }
+      }
+
+      function sendGuestWA(id, guestName, link) {
+        const message = buildWaMessage(guestName, link);
+        window.open(
+          `https://wa.me/?text=${encodeURIComponent(message)}`,
+          "_blank",
+        );
+        updateGuestStatus(id, "Terkirim");
+      }
+
+      function updateGuestStatus(id, status) {
+        const url = apiUrl();
+        if (!url) return;
+
+        const formData = new URLSearchParams();
+        formData.append("action", "updateGuestStatus");
+        formData.append("id", id);
+        formData.append("status", status);
+
+        fetch(url, {
+          method: "POST",
+          body: formData,
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        })
+          .then((res) => res.json())
+          .then(() => loadGuests())
+          .catch((err) => console.error("Gagal update status:", err));
+      }
+
+      function deleteGuestRow(id) {
+        if (!confirm("Hapus tamu ini dari daftar?")) return;
+
+        const url = apiUrl();
+        if (!url) return;
+
+        const formData = new URLSearchParams();
+        formData.append("action", "deleteGuest");
+        formData.append("id", id);
+
+        fetch(url, {
+          method: "POST",
+          body: formData,
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        })
+          .then((res) => res.json())
+          .then(() => {
+            showAlert("Tamu dihapus.");
+            loadGuests();
+          })
+          .catch((err) => console.error("Gagal menghapus tamu:", err));
+      }
+
+      // ============ REKAP RSVP ============
+
+      let rsvpList = [];
+
+      function loadRSVP() {
+        const url = apiUrl();
+        const loadingEl = document.getElementById("rsvp-loading");
+        const tableEl = document.getElementById("rsvp-table");
+        const emptyEl = document.getElementById("rsvp-empty");
+
+        if (!url) return;
+
+        loadingEl.classList.remove("hidden");
+        loadingEl.innerText = "Memuat data RSVP...";
+        tableEl.classList.add("hidden");
+        emptyEl.classList.add("hidden");
+
+        fetch(`${url}?action=getRSVP`)
+          .then((res) => res.json())
+          .then((data) => {
+            rsvpList = Array.isArray(data) ? data : [];
+            renderRSVPTable();
+          })
+          .catch((err) => {
+            console.error("Gagal memuat data RSVP:", err);
+            loadingEl.innerText = "Gagal memuat data RSVP. Coba muat ulang.";
+          });
+      }
+
+      function renderRSVPTable() {
+        const loadingEl = document.getElementById("rsvp-loading");
+        const tableEl = document.getElementById("rsvp-table");
+        const emptyEl = document.getElementById("rsvp-empty");
+        const bodyEl = document.getElementById("rsvp-table-body");
+        const searchTerm = (document.getElementById("rsvp-search").value || "")
+          .trim()
+          .toLowerCase();
+
+        loadingEl.classList.add("hidden");
+
+        // Ringkasan selalu dihitung dari SEMUA data, bukan hasil filter
+        const totalCount = rsvpList.length;
+        const hadirCount = rsvpList.filter((r) => r.status === "Hadir").length;
+        const tidakHadirCount = rsvpList.filter(
+          (r) => r.status === "Tidak Hadir",
+        ).length;
+
+        document.getElementById("rsvp-total").innerText = totalCount;
+        document.getElementById("rsvp-hadir").innerText = hadirCount;
+        document.getElementById("rsvp-tidak-hadir").innerText = tidakHadirCount;
+
+        const filtered = rsvpList.filter((r) =>
+          (r.nama || "").toLowerCase().includes(searchTerm),
+        );
+
+        if (filtered.length === 0) {
+          tableEl.classList.add("hidden");
+          emptyEl.classList.remove("hidden");
+          emptyEl.innerText =
+            rsvpList.length === 0
+              ? "Belum ada tamu yang konfirmasi kehadiran."
+              : "Tidak ada nama yang cocok dengan pencarian.";
+          return;
+        }
+
+        emptyEl.classList.add("hidden");
+        tableEl.classList.remove("hidden");
+        bodyEl.innerHTML = "";
+
+        filtered.forEach((r) => {
+          const isHadir = r.status === "Hadir";
+          const dateObj = r.timestamp ? new Date(r.timestamp) : null;
+          const dateStr = dateObj
+            ? dateObj.toLocaleDateString("id-ID", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })
+            : "-";
+
+          const row = document.createElement("tr");
+          row.className = "border-b border-stone-50 last:border-0";
+          row.innerHTML = `
+            <td class="py-3 pr-4 font-medium text-stone-700">${escapeHtml(r.nama)}</td>
+            <td class="py-3 pr-4">
+              <span class="text-xs font-semibold px-2 py-1 rounded-full ${
+                isHadir
+                  ? "bg-green-50 text-green-600"
+                  : "bg-red-50 text-red-500"
+              }">${escapeHtml(r.status)}</span>
+            </td>
+            <td class="py-3 pr-4 text-stone-500 max-w-[240px] truncate" title="${escapeHtml(r.pesan)}">${escapeHtml(r.pesan)}</td>
+            <td class="py-3 pr-4 text-stone-400 whitespace-nowrap">${dateStr}</td>
+          `;
+          bodyEl.appendChild(row);
+        });
       }
     </script>
   </body>

@@ -30,6 +30,18 @@
     <!-- PANGGIL FILE KONFIGURASI -->
     <script src="config.js"></script>
     <script>
+      // Guard: pastikan config.js berhasil dimuat sebelum lanjut
+      if (typeof WEDDING_DATA === "undefined") {
+        document.write(
+          '<div style="padding:40px;text-align:center;font-family:sans-serif;color:#b91c1c">' +
+            "<h2>Konfigurasi tidak ditemukan</h2>" +
+            "<p>File <code>config.js</code> gagal dimuat atau <code>WEDDING_DATA</code> belum didefinisikan. " +
+            "Periksa kembali file config.js.</p>" +
+            "</div>",
+        );
+        throw new Error("WEDDING_DATA tidak ditemukan. Periksa config.js.");
+      }
+
       // Ambil data warna dari config.js
       const theme = WEDDING_DATA.theme;
       const root = document.documentElement;
@@ -1039,22 +1051,53 @@
           loadWishes();
         }, 500);
 
+        // Tombol musik selalu ditampilkan agar tamu tetap bisa
+        // memutar musik secara manual jika autoplay diblokir browser.
+        musicControl.classList.remove("hidden");
+
         audio
           .play()
           .then(() => {
             isPlaying = true;
             musicIcon.classList.add("animate-spin-slow");
-            musicControl.classList.remove("hidden");
           })
-          .catch((e) => console.log(e));
+          .catch((e) => {
+            // Autoplay diblokir (umum terjadi di mobile/Chrome).
+            // Tamu tetap bisa menekan tombol musik secara manual.
+            isPlaying = false;
+            console.log("Autoplay diblokir, musik menunggu interaksi:", e);
+          });
       }
 
       function startCountdown() {
         const targetDate = new Date(WEDDING_DATA.event.countdownDate).getTime();
+
+        function renderFinished() {
+          ["days", "hours", "minutes", "seconds"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.innerText = "00";
+          });
+          const countdownEl = document.getElementById("countdown");
+          if (countdownEl && !document.getElementById("countdown-finished")) {
+            const msg = document.createElement("p");
+            msg.id = "countdown-finished";
+            msg.className =
+              "w-full text-center text-brand font-serif italic mt-4";
+            msg.innerText = "Hari bahagia telah tiba / berlangsung 🎉";
+            countdownEl.insertAdjacentElement("afterend", msg);
+          }
+        }
+
+        if (isNaN(targetDate)) {
+          console.warn("countdownDate tidak valid di config.js");
+          return;
+        }
+
         const interval = setInterval(() => {
           const distance = targetDate - new Date().getTime();
-          if (distance < 0) {
+          if (distance <= 0) {
             clearInterval(interval);
+            renderFinished();
             return;
           }
           document.getElementById("days").innerText = String(
@@ -1084,13 +1127,31 @@
       }
 
       function copyToClipboard(text) {
-        const tempInput = document.createElement("input");
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => showToast("Nomor berhasil disalin!"))
+            .catch(() => fallbackCopy(text, "Nomor berhasil disalin!"));
+        } else {
+          fallbackCopy(text, "Nomor berhasil disalin!");
+        }
+      }
+
+      function fallbackCopy(text, successMessage) {
+        const tempInput = document.createElement("textarea");
         tempInput.value = text;
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
         document.body.appendChild(tempInput);
+        tempInput.focus();
         tempInput.select();
-        document.execCommand("copy");
+        try {
+          document.execCommand("copy");
+          showToast(successMessage);
+        } catch (e) {
+          showToast("Gagal menyalin. Silakan salin manual.");
+        }
         document.body.removeChild(tempInput);
-        showToast("Nomor berhasil disalin!");
       }
 
       function toggleGift() {
@@ -1226,9 +1287,32 @@
         const message = document.getElementById("rsvp-message").value;
         const phone = WEDDING_DATA.contact.whatsappNumber;
 
-        if (!name) return showToast("Silakan isi nama Anda terlebih dahulu");
-        const text = `Halo, saya ${name}.%0A%0AStatus: *${status}*%0A%0APesan: ${message || "-"}`;
+        if (!name.trim())
+          return showToast("Silakan isi nama Anda terlebih dahulu");
+
+        saveRSVP(name.trim(), status, message.trim());
+
+        const rawText = `Halo, saya ${name.trim()}.\n\nStatus: *${status}*\n\nPesan: ${message.trim() || "-"}`;
+        const text = encodeURIComponent(rawText);
         window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+      }
+
+      // Simpan RSVP ke Google Sheet (fire-and-forget, tidak menunda
+      // pengiriman WhatsApp kalau koneksi lambat/gagal).
+      function saveRSVP(nama, status, message) {
+        if (typeof WEDDING_DATA === "undefined" || !WEDDING_DATA.api) return;
+
+        const formData = new URLSearchParams();
+        formData.append("action", "addRSVP");
+        formData.append("nama", nama);
+        formData.append("status", status);
+        formData.append("pesan", message || "-");
+
+        fetch(WEDDING_DATA.api.guestBookUrl, {
+          method: "POST",
+          body: formData,
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        }).catch((err) => console.error("Gagal menyimpan RSVP:", err));
       }
 
       function getGuestName() {
