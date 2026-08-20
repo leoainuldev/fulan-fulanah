@@ -4,10 +4,12 @@ const WEDDING_DATA = {
   audio: "wedding-nasheed.mp3",
 
   theme: {
-    primary: "#314081", // Warna utama
-    secondary: "#0071bd", // Warna aksen/gelap
-    background: "#e0e0e0", // Warna latar belakang
-    text: "#000000", // Warna teks utama
+    primary: "#0f5132",
+    secondary: "#c9a227",
+    background: "#f7f5ef",
+    text: "#22281f",
+    fontHeading: "Cormorant Garamond",
+    fontBody: "Poppins",
   },
 
   // Data Mempelai Pria
