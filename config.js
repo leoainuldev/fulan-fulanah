@@ -1,8 +1,8 @@
-// config.js
 const WEDDING_DATA = {
-  // Pengaturan Musik & Latar
+  // Pengaturan Backsound
   audio: "wedding-nasheed.mp3",
 
+  // Pengaturan Background
   theme: {
     primary: "#0f5132",
     secondary: "#c9a227",
@@ -30,7 +30,7 @@ const WEDDING_DATA = {
     photo: "fulanah.png",
   },
 
-  // Data Acara & Hitung Mundur
+  // Data Acara & Countdown
   event: {
     countdownDate: "2026-08-30T08:00:00", // Format: YYYY-MM-DDTHH:MM:SS
     akad: {
@@ -58,6 +58,7 @@ const WEDDING_DATA = {
     },
   },
 
+  // Galeri Foto
   gallery: ["fulan.png", "fulanah.png", "fulan.png", "fulanah.png"],
 
   // Hadiah & Rekening
@@ -74,7 +75,7 @@ const WEDDING_DATA = {
     whatsappNumber: "6283157941198", // Gunakan format 62 tanpa + atau 0 di depan
   },
 
-  // Database / API Terintegrasi
+  // Database / API Terintegrasi (Tamu,Ucapan, & RSVP)
   api: {
     guestBookUrl:
       "https://script.google.com/macros/s/AKfycbxyvv-TqJ0se7mYLm31HsBi7L71UOZeAlzZfBDagKNW70xgvRhDEIcRQOzBiLIolCo/exec",
