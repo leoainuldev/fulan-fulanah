@@ -18,7 +18,7 @@ const WEDDING_DATA = {
     nickname: "Fulan",
     father: "Bapak Fulan",
     mother: "Ibu Fulanah",
-    photo: "fulan.png",
+    photo: "pria.png",
   },
 
   // Data Mempelai Wanita
@@ -27,7 +27,7 @@ const WEDDING_DATA = {
     nickname: "Fulanah",
     father: "Bapak Fulan",
     mother: "Ibu Fulanah",
-    photo: "fulanah.png",
+    photo: "wanita.png",
   },
 
   // Data Acara & Countdown
@@ -59,7 +59,7 @@ const WEDDING_DATA = {
   },
 
   // Galeri Foto
-  gallery: ["fulan.png", "fulanah.png", "fulan.png", "fulanah.png"],
+  gallery: ["pria.png", "wanita.png", "pria.png", "wanita.png"],
 
   // Hadiah & Rekening
   gift: {
