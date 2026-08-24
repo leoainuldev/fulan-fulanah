@@ -18,7 +18,7 @@ const WEDDING_DATA = {
     nickname: "Fulan",
     father: "Bapak Fulan",
     mother: "Ibu Fulanah",
-    photo: "pria.png",
+    photo: "pria.jpg",
   },
 
   // Data Mempelai Wanita
@@ -27,12 +27,12 @@ const WEDDING_DATA = {
     nickname: "Fulanah",
     father: "Bapak Fulan",
     mother: "Ibu Fulanah",
-    photo: "wanita.png",
+    photo: "wanita.jpg",
   },
 
   // Data Acara & Countdown
   event: {
-    countdownDate: "2026-08-30T08:00:00", // Format: YYYY-MM-DDTHH:MM:SS
+    countdownDate: "2026-09-01T13:00:00", // Format: YYYY-MM-DDTHH:MM:SS
     akad: {
       day: "Minggu",
       date: "25 Mei 2026",
@@ -43,9 +43,9 @@ const WEDDING_DATA = {
       gcalEnd: "2026-05-25T10:00:00",
     },
     resepsi: {
-      day: "Minggu",
-      date: "25 Mei 2026",
-      time: "11.00 - Selesai",
+      day: "Selasa",
+      date: "01 September 2026",
+      time: "13.00 - Selesai",
       locationName: "Gedung Serbaguna Bahagia",
       address: "Jl. Mawar No. 45, Jakarta Selatan",
       gcalStart: "2026-05-25T11:00:00",
@@ -59,7 +59,7 @@ const WEDDING_DATA = {
   },
 
   // Galeri Foto
-  gallery: ["pria.png", "wanita.png", "pria.png", "wanita.png"],
+  gallery: ["pria.jpg", "wanita.jpg", "pria.jpg", "wanita.jpg"],
 
   // Hadiah & Rekening
   gift: {
