@@ -6,7 +6,7 @@ const WEDDING_DATA = {
   theme: {
     primary: "#0f5132",
     secondary: "#c9a227",
-    background: "#f7f5ef",
+    background: "#ffff",
     text: "#22281f",
     fontHeading: "Cormorant Garamond",
     fontBody: "Poppins",
@@ -14,10 +14,10 @@ const WEDDING_DATA = {
 
   // Data Mempelai Pria
   groom: {
-    fullName: "Fulan",
-    nickname: "Fulan",
-    father: "Bapak Fulan",
-    mother: "Ibu Fulanah",
+    fullName: "Moh. Ainul Yaqin",
+    nickname: "Ainul",
+    father: "Abbasi",
+    mother: "Khosnol Hotimah",
     photo: "pria.jpg",
   },
 
@@ -32,24 +32,24 @@ const WEDDING_DATA = {
 
   // Data Acara & Countdown
   event: {
-    countdownDate: "2026-09-01T13:00:00", // Format: YYYY-MM-DDTHH:MM:SS
+    countdownDate: "2027-01-01T18:00:00", // Format: YYYY-MM-DDTHH:MM:SS
     akad: {
-      day: "Minggu",
-      date: "25 Mei 2026",
-      time: "08.00 - 10.00 WIB",
-      locationName: "Kediaman Mempelai Wanita",
-      address: "Jl. Melati No. 123, Jakarta Selatan",
-      gcalStart: "2026-05-25T08:00:00",
-      gcalEnd: "2026-05-25T10:00:00",
+      day: "Jum'at",
+      date: "01 Januari 2027",
+      time: "18.00 - Selesai",
+      locationName: "Ndalem Pengasuh PP Nurul Jadid",
+      address: "Karanganyar, Paiton, Probolinggo",
+      gcalStart: "2027-01-01T18:00:00",
+      gcalEnd: "2027-01-01T18:00:00",
     },
     resepsi: {
-      day: "Selasa",
-      date: "01 September 2026",
+      day: "Jum'at",
+      date: "08 Januari 2027",
       time: "13.00 - Selesai",
-      locationName: "Gedung Serbaguna Bahagia",
-      address: "Jl. Mawar No. 45, Jakarta Selatan",
-      gcalStart: "2026-05-25T11:00:00",
-      gcalEnd: "2026-05-25T16:00:00",
+      locationName: "Halaman Rumah Mempelai Pria",
+      address: "Jabung Wetan, Paiton, Probolinggo",
+      gcalStart: "2027-01-08T13:00:00",
+      gcalEnd: "2027-01-08T16:00:00",
     },
     map: {
       iframeSrc:

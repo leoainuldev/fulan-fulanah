@@ -618,30 +618,14 @@
                 id="akad-time"
                 class="mb-6 text-stone-500 font-light text-sm tracking-wider"
               ></p>
+
+              <!-- Margin bottom diubah menjadi mb-14 agar tinggi kartu seimbang dengan kartu Resepsi -->
               <p
                 id="akad-address"
-                class="text-stone-600 mb-8 font-light leading-relaxed text-sm"
+                class="text-stone-600 mb-14 font-light leading-relaxed text-sm"
               ></p>
 
-              <button
-                id="btn-cal-akad"
-                class="inline-flex items-center justify-center gap-2 text-[10px] sm:text-xs font-bold tracking-widest text-white brand-gradient px-6 py-3.5 rounded-full hover:scale-105 transition-transform duration-300 shadow-lg border border-white/30"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                  />
-                </svg>
-                Simpan di Kalender
-              </button>
+              <!-- Tombol Simpan Kalender Dihapus -->
             </div>
           </div>
 
@@ -1514,16 +1498,10 @@
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-      // Bagian Pembuka
-      document.addEventListener("DOMContentLoaded", () => {
-        if (typeof WEDDING_DATA !== "undefined") {
-          document.getElementById("intro-names").innerText =
-            WEDDING_DATA.groom.nickname + " & " + WEDDING_DATA.bride.nickname;
-          document.getElementById("intro-date").innerText =
-            WEDDING_DATA.events.resepsi.date;
-        }
-      });
-
+      if ("scrollRestoration" in history) {
+        history.scrollRestoration = "manual";
+      }
+      window.scrollTo(0, 0);
       AOS.init({ duration: 1000, once: true });
       let isPlaying = false;
       const audio = document.getElementById("weddingMusic");
@@ -1532,63 +1510,115 @@
 
       // FUNGSI INISIALISASI DATA DARI CONFIG.JS
       function initData() {
+        if (typeof WEDDING_DATA === "undefined") return;
         const d = WEDDING_DATA;
         const shortNames = `${d.groom.nickname} & ${d.bride.nickname}`;
 
-        // Inject Text & Names
+        // Inject Text & Names (Termasuk Section Pembuka)
         document.getElementById("page-title").innerText =
           `Undangan ${shortNames}`;
-        document.getElementById("cover-names").innerText = shortNames;
-        document.getElementById("footer-names").innerText = shortNames;
 
-        document.getElementById("groom-fullname").innerText = d.groom.fullName;
-        document.getElementById("groom-nickname").innerText = d.groom.nickname;
-        document.getElementById("groom-father").innerText = d.groom.father;
-        document.getElementById("groom-mother").innerText = d.groom.mother;
-        document.getElementById("groom-photo").src = d.groom.photo;
+        // Cek elemen sebelum diisi agar tidak error jika tidak ada di HTML
+        if (document.getElementById("cover-names"))
+          document.getElementById("cover-names").innerText = shortNames;
+        if (document.getElementById("footer-names"))
+          document.getElementById("footer-names").innerText = shortNames;
+        if (document.getElementById("intro-names"))
+          document.getElementById("intro-names").innerText = shortNames;
 
-        document.getElementById("bride-fullname").innerText = d.bride.fullName;
-        document.getElementById("bride-nickname").innerText = d.bride.nickname;
-        document.getElementById("bride-father").innerText = d.bride.father;
-        document.getElementById("bride-mother").innerText = d.bride.mother;
-        document.getElementById("bride-photo").src = d.bride.photo;
+        // Mengisi Tanggal di atas Countdown menggunakan d.event.resepsi
+        if (document.getElementById("intro-date"))
+          document.getElementById("intro-date").innerText =
+            d.event.resepsi.date;
+        if (document.getElementById("countdown-day-date"))
+          document.getElementById("countdown-day-date").innerText =
+            `${d.event.resepsi.day}, ${d.event.resepsi.date}`;
 
-        // Inject Events
-        document.getElementById("akad-day").innerText = d.event.akad.day;
-        document.getElementById("akad-date").innerText = d.event.akad.date;
-        document.getElementById("akad-time").innerText = d.event.akad.time;
-        document.getElementById("akad-address").innerHTML =
-          `${d.event.akad.locationName}<br/>${d.event.akad.address}`;
-        document.getElementById("btn-cal-akad").onclick = () =>
-          addToCalendar(
-            `Akad Nikah ${shortNames}`,
-            d.event.akad.gcalStart,
-            d.event.akad.gcalEnd,
-            d.event.akad.locationName,
-          );
+        // Inject Pria
+        if (document.getElementById("groom-fullname"))
+          document.getElementById("groom-fullname").innerText =
+            d.groom.fullName;
+        if (document.getElementById("groom-nickname"))
+          document.getElementById("groom-nickname").innerText =
+            d.groom.nickname;
+        if (document.getElementById("groom-father"))
+          document.getElementById("groom-father").innerText = d.groom.father;
+        if (document.getElementById("groom-mother"))
+          document.getElementById("groom-mother").innerText = d.groom.mother;
+        if (document.getElementById("groom-photo"))
+          document.getElementById("groom-photo").src = d.groom.photo;
 
-        document.getElementById("resepsi-day").innerText = d.event.resepsi.day;
-        document.getElementById("resepsi-date").innerText =
-          d.event.resepsi.date;
-        document.getElementById("resepsi-time").innerText =
-          d.event.resepsi.time;
-        document.getElementById("resepsi-address").innerHTML =
-          `${d.event.resepsi.locationName}<br/>${d.event.resepsi.address}`;
-        document.getElementById("btn-cal-resepsi").onclick = () =>
-          addToCalendar(
-            `Resepsi ${shortNames}`,
-            d.event.resepsi.gcalStart,
-            d.event.resepsi.gcalEnd,
-            d.event.resepsi.locationName,
-          );
+        // Inject Wanita
+        if (document.getElementById("bride-fullname"))
+          document.getElementById("bride-fullname").innerText =
+            d.bride.fullName;
+        if (document.getElementById("bride-nickname"))
+          document.getElementById("bride-nickname").innerText =
+            d.bride.nickname;
+        if (document.getElementById("bride-father"))
+          document.getElementById("bride-father").innerText = d.bride.father;
+        if (document.getElementById("bride-mother"))
+          document.getElementById("bride-mother").innerText = d.bride.mother;
+        if (document.getElementById("bride-photo"))
+          document.getElementById("bride-photo").src = d.bride.photo;
+
+        // Inject Events - Akad (Memastikan object d.event digunakan)
+        if (document.getElementById("akad-day"))
+          document.getElementById("akad-day").innerText = d.event.akad.day;
+        if (document.getElementById("akad-date"))
+          document.getElementById("akad-date").innerText = d.event.akad.date;
+        if (document.getElementById("akad-time"))
+          document.getElementById("akad-time").innerText = d.event.akad.time;
+        if (document.getElementById("akad-address"))
+          document.getElementById("akad-address").innerHTML =
+            `${d.event.akad.locationName}<br/>${d.event.akad.address}`;
+
+        // PENGAMAN: Cek apakah tombol kalender akad masih ada di HTML (karena sebelumnya kita hapus)
+        const btnAkad = document.getElementById("btn-cal-akad");
+        if (btnAkad) {
+          btnAkad.onclick = () =>
+            addToCalendar(
+              `Akad Nikah ${shortNames}`,
+              d.event.akad.gcalStart,
+              d.event.akad.gcalEnd,
+              d.event.akad.locationName,
+            );
+        }
+
+        // Inject Events - Resepsi
+        if (document.getElementById("resepsi-day"))
+          document.getElementById("resepsi-day").innerText =
+            d.event.resepsi.day;
+        if (document.getElementById("resepsi-date"))
+          document.getElementById("resepsi-date").innerText =
+            d.event.resepsi.date;
+        if (document.getElementById("resepsi-time"))
+          document.getElementById("resepsi-time").innerText =
+            d.event.resepsi.time;
+        if (document.getElementById("resepsi-address"))
+          document.getElementById("resepsi-address").innerHTML =
+            `${d.event.resepsi.locationName}<br/>${d.event.resepsi.address}`;
+
+        const btnResepsi = document.getElementById("btn-cal-resepsi");
+        if (btnResepsi) {
+          btnResepsi.onclick = () =>
+            addToCalendar(
+              `Resepsi ${shortNames}`,
+              d.event.resepsi.gcalStart,
+              d.event.resepsi.gcalEnd,
+              d.event.resepsi.locationName,
+            );
+        }
 
         // Inject Map
-        document.getElementById("map-iframe").src = d.event.map.iframeSrc;
-        document.getElementById("map-button").href = d.event.map.buttonLink;
+        if (document.getElementById("map-iframe"))
+          document.getElementById("map-iframe").src = d.event.map.iframeSrc;
+        if (document.getElementById("map-button"))
+          document.getElementById("map-button").href = d.event.map.buttonLink;
 
-        // Inject Gallery (Kini aman dari error jika data kosong)
+        // Inject Gallery (Aman dari error jika data kosong)
         const galleryContainer = document.getElementById("gallery-container");
-        if (d.gallery && Array.isArray(d.gallery)) {
+        if (galleryContainer && d.gallery && Array.isArray(d.gallery)) {
           d.gallery.forEach((imgSrc, index) => {
             galleryContainer.innerHTML += `
               <div class="gallery-item" data-aos="${index % 2 === 0 ? "fade-right" : "fade-left"}">
@@ -1597,18 +1627,26 @@
           });
         }
 
-        // Inject Bank
-        document.getElementById("bank-logo").src = d.gift.bankLogo;
-        document.getElementById("bank-account").innerText =
-          d.gift.accountNumber;
-        document.getElementById("bank-name").innerText =
-          `a.n ${d.gift.accountName}`;
-        document.getElementById("btn-copy-bank").onclick = () =>
-          copyToClipboard(d.gift.accountNumber);
+        // Inject Bank (Gift)
+        if (document.getElementById("bank-logo"))
+          document.getElementById("bank-logo").src = d.gift.bankLogo;
+        if (document.getElementById("bank-account"))
+          document.getElementById("bank-account").innerText =
+            d.gift.accountNumber;
+        if (document.getElementById("bank-name"))
+          document.getElementById("bank-name").innerText =
+            `a.n ${d.gift.accountName}`;
+        const btnCopyBank = document.getElementById("btn-copy-bank");
+        if (btnCopyBank) {
+          btnCopyBank.onclick = () => copyToClipboard(d.gift.accountNumber);
+        }
 
         // Inject Audio
-        document.getElementById("audio-source").src = d.audio;
-        audio.load();
+        const audioSource = document.getElementById("audio-source");
+        if (audioSource && d.audio) {
+          audioSource.src = d.audio;
+          audio.load();
+        }
       }
 
       function unlockInvitation() {
@@ -1624,8 +1662,6 @@
           loadWishes();
         }, 500);
 
-        // Tombol musik selalu ditampilkan agar tamu tetap bisa
-        // memutar musik secara manual jika autoplay diblokir browser.
         musicControl.classList.remove("hidden");
 
         audio
@@ -1635,14 +1671,14 @@
             musicIcon.classList.add("animate-spin-slow");
           })
           .catch((e) => {
-            // Autoplay diblokir (umum terjadi di mobile/Chrome).
-            // Tamu tetap bisa menekan tombol musik secara manual.
             isPlaying = false;
             console.log("Autoplay diblokir, musik menunggu interaksi:", e);
           });
       }
 
       function startCountdown() {
+        if (typeof WEDDING_DATA === "undefined" || !WEDDING_DATA.event) return;
+
         const targetDate = new Date(WEDDING_DATA.event.countdownDate).getTime();
 
         function renderFinished() {
@@ -1655,8 +1691,8 @@
             const msg = document.createElement("p");
             msg.id = "countdown-finished";
             msg.className =
-              "w-full text-center text-brand font-serif italic mt-4";
-            msg.innerText = "Hari bahagia telah tiba / berlangsung 🎉";
+              "w-full text-center text-brand font-serif italic mt-6 font-bold tracking-widest text-lg";
+            msg.innerText = "Hari Bahagia Telah Tiba 🎉";
             countdownEl.insertAdjacentElement("afterend", msg);
           }
         }
@@ -1673,18 +1709,23 @@
             renderFinished();
             return;
           }
-          document.getElementById("days").innerText = String(
-            Math.floor(distance / (1000 * 60 * 60 * 24)),
-          ).padStart(2, "0");
-          document.getElementById("hours").innerText = String(
-            Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-          ).padStart(2, "0");
-          document.getElementById("minutes").innerText = String(
-            Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-          ).padStart(2, "0");
-          document.getElementById("seconds").innerText = String(
-            Math.floor((distance % (1000 * 60)) / 1000),
-          ).padStart(2, "0");
+
+          if (document.getElementById("days"))
+            document.getElementById("days").innerText = String(
+              Math.floor(distance / (1000 * 60 * 60 * 24)),
+            ).padStart(2, "0");
+          if (document.getElementById("hours"))
+            document.getElementById("hours").innerText = String(
+              Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+            ).padStart(2, "0");
+          if (document.getElementById("minutes"))
+            document.getElementById("minutes").innerText = String(
+              Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
+            ).padStart(2, "0");
+          if (document.getElementById("seconds"))
+            document.getElementById("seconds").innerText = String(
+              Math.floor((distance % (1000 * 60)) / 1000),
+            ).padStart(2, "0");
         }, 1000);
       }
 
@@ -1729,14 +1770,14 @@
 
       function toggleGift() {
         const giftDetails = document.getElementById("gift-details");
-        if (giftDetails.classList.contains("hidden")) {
-          // Jika sedang sembunyi, maka tampilkan
-          giftDetails.classList.remove("hidden");
-          giftDetails.classList.add("animate-fade-in");
-        } else {
-          // Jika sedang tampil, maka sembunyikan kembali
-          giftDetails.classList.add("hidden");
-          giftDetails.classList.remove("animate-fade-in");
+        if (giftDetails) {
+          if (giftDetails.classList.contains("hidden")) {
+            giftDetails.classList.remove("hidden");
+            giftDetails.classList.add("animate-fade-in");
+          } else {
+            giftDetails.classList.add("hidden");
+            giftDetails.classList.remove("animate-fade-in");
+          }
         }
       }
 
@@ -1749,14 +1790,21 @@
 
       function showToast(message) {
         const alertBox = document.getElementById("custom-alert");
-        alertBox.innerText = message;
-        alertBox.style.display = "block";
-        setTimeout(() => (alertBox.style.display = "none"), 2500);
+        if (alertBox) {
+          alertBox.innerText = message;
+          alertBox.style.display = "block";
+          setTimeout(() => (alertBox.style.display = "none"), 2500);
+        }
       }
 
       function loadWishes() {
         const wishesContainer = document.getElementById("wishes-container");
-        if (!wishesContainer) return;
+        if (
+          !wishesContainer ||
+          typeof WEDDING_DATA === "undefined" ||
+          !WEDDING_DATA.api
+        )
+          return;
 
         wishesContainer.innerHTML =
           '<p class="text-center text-sm text-stone-500 py-4 animate-pulse">Memuat doa dan ucapan...</p>';
@@ -1803,6 +1851,9 @@
         const nameInput = document.getElementById("wish-name");
         const textInput = document.getElementById("wish-text");
 
+        // PENGAMAN: Jika form atau API tidak tersedia, hentikan proses.
+        if (typeof WEDDING_DATA === "undefined" || !WEDDING_DATA.api) return;
+
         const submitBtn =
           event.currentTarget ||
           document.querySelector("button[onclick='submitWish()']");
@@ -1818,7 +1869,7 @@
         }
 
         const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = "Mengirim Ucapan...";
+        submitBtn.innerHTML = "Mengirim...";
         submitBtn.disabled = true;
         submitBtn.classList.add("opacity-50", "cursor-not-allowed");
 
@@ -1855,9 +1906,18 @@
       }
 
       function sendRSVP() {
-        const name = document.getElementById("rsvp-name").value;
-        const status = document.getElementById("rsvp-status").value;
-        const message = document.getElementById("rsvp-message").value;
+        if (typeof WEDDING_DATA === "undefined" || !WEDDING_DATA.contact)
+          return;
+
+        const name = document.getElementById("rsvp-name")
+          ? document.getElementById("rsvp-name").value
+          : "";
+        const status = document.getElementById("rsvp-status")
+          ? document.getElementById("rsvp-status").value
+          : "";
+        const message = document.getElementById("rsvp-message")
+          ? document.getElementById("rsvp-message").value
+          : "";
         const phone = WEDDING_DATA.contact.whatsappNumber;
 
         if (!name.trim())
@@ -1870,8 +1930,6 @@
         window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
       }
 
-      // Simpan RSVP ke Google Sheet (fire-and-forget, tidak menunda
-      // pengiriman WhatsApp kalau koneksi lambat/gagal).
       function saveRSVP(nama, status, message) {
         if (typeof WEDDING_DATA === "undefined" || !WEDDING_DATA.api) return;
 
@@ -1898,7 +1956,8 @@
       document.addEventListener("DOMContentLoaded", () => {
         initData();
         const guestName = getGuestName();
-        document.getElementById("guest-name-display").innerText = guestName;
+        if (document.getElementById("guest-name-display"))
+          document.getElementById("guest-name-display").innerText = guestName;
         if (document.getElementById("rsvp-name"))
           document.getElementById("rsvp-name").value =
             guestName !== "Tamu Undangan" ? guestName : "";
