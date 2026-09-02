@@ -24,7 +24,7 @@ const WEDDING_DATA = {
   // Data Mempelai Wanita
   bride: {
     fullName: "Fulanah",
-    nickname: "Fulanah",
+    nickname: "Anah",
     father: "Bapak Fulan",
     mother: "Ibu Fulanah",
     photo: "wanita.jpg",
@@ -37,7 +37,7 @@ const WEDDING_DATA = {
       day: "Jum'at",
       date: "01 Januari 2027",
       time: "18.00 - Selesai",
-      locationName: "Ndalem Pengasuh PP Nurul Jadid",
+      locationName: "Dhalem Pengasuh PP Nurul Jadid",
       address: "Karanganyar, Paiton, Probolinggo",
       gcalStart: "2027-01-01T18:00:00",
       gcalEnd: "2027-01-01T18:00:00",
