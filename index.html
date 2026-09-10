@@ -307,7 +307,7 @@
           class="mb-8 bg-white/80 backdrop-blur-md px-6 py-6 rounded-[2rem] border border-brand/30 shadow-2xl relative"
         >
           <p
-            class="text-[10px] sm:text-xs font-light uppercase tracking-widest mb-2 text-stone-500"
+            class="text-[10px] sm:text-xs font-light tracking-widest mb-2 text-stone-500"
           >
             Kepada Yth. Bapak/Ibu/Saudara/i:
           </p>
@@ -355,28 +355,64 @@
     >
       <!-- PROFIL MEMPELAI -->
       <section class="py-24 relative overflow-hidden" data-aos="fade-up">
-        <!-- Ornamen Sudut -->
+        <!-- Bingkai Ganda Elegan -->
+        <div
+          class="absolute inset-4 sm:inset-6 border border-brand/40 pointer-events-none rounded-3xl flex items-center justify-center"
+        >
+          <div
+            class="absolute inset-2 border border-brand/20 pointer-events-none rounded-2xl"
+          ></div>
+        </div>
+
+        <!-- Ornamen Sudut Klasik (SVG Floral/Corner Mewah) di 4 Penjuru -->
         <svg
-          class="absolute top-6 left-6 w-16 h-16 sm:w-24 sm:h-24 text-brand opacity-40 pointer-events-none"
+          class="absolute top-6 left-6 w-16 h-16 sm:w-24 sm:h-24 text-brand opacity-60 pointer-events-none"
           viewBox="0 0 100 100"
           fill="currentColor"
         >
           <path d="M0,0 V40 C10,35 20,25 25,0 H0 Z" opacity="0.8" />
           <path d="M0,0 H40 C35,10 25,20 0,25 V0 Z" />
           <path
-            d="M5,5 Q30,30 50,5"
+            d="M5,5 Q30,30 50,5 Q30,30 5,5"
             fill="none"
             stroke="currentColor"
             stroke-width="2"
           />
         </svg>
         <svg
-          class="absolute bottom-6 right-6 w-16 h-16 sm:w-24 sm:h-24 text-brand opacity-40 pointer-events-none rotate-180"
+          class="absolute top-6 right-6 w-16 h-16 sm:w-24 sm:h-24 text-brand opacity-60 pointer-events-none rotate-90"
           viewBox="0 0 100 100"
           fill="currentColor"
         >
           <path d="M0,0 V40 C10,35 20,25 25,0 H0 Z" opacity="0.8" />
           <path d="M0,0 H40 C35,10 25,20 0,25 V0 Z" />
+          <path
+            d="M5,5 Q30,30 50,5 Q30,30 5,5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+        </svg>
+        <svg
+          class="absolute bottom-6 left-6 w-16 h-16 sm:w-24 sm:h-24 text-brand opacity-60 pointer-events-none -rotate-90"
+          viewBox="0 0 100 100"
+          fill="currentColor"
+        >
+          <path d="M0,0 V40 C10,35 20,25 25,0 H0 Z" opacity="0.8" />
+          <path d="M0,0 H40 C35,10 25,20 0,25 V0 Z" />
+          <path
+            d="M5,5 Q30,30 50,5 Q30,30 5,5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+        </svg>
+        <svg
+          class="absolute bottom-6 right-6 w-16 h-16 sm:w-24 sm:h-24 text-brand opacity-60 pointer-events-none rotate-180"
+          viewBox="0 0 100 100"
+          fill="currentColor"
+        >
+          <path d="M0,0 V40 C10,30 15,15 40,0 H0 Z" opacity="0.8" />
           <path
             d="M5,5 Q30,30 50,5"
             fill="none"
@@ -386,7 +422,6 @@
         </svg>
 
         <div class="max-w-5xl mx-auto px-6 relative z-10">
-          <!-- Kalimat & Salam Pembuka Undangan -->
           <div class="text-center max-w-2xl mx-auto mb-16">
             <h3
               class="font-serif text-3xl md:text-4xl text-stone-800 italic mb-4"
@@ -406,93 +441,111 @@
             <p
               class="text-stone-500 font-light leading-relaxed text-sm md:text-base"
             >
-              Maha Suci Allah SWT yang telah menciptakan makhluk-Nya
-              berpasang-pasangan. Tanpa mengurangi rasa hormat, kami mengundang
-              Bapak/Ibu/Saudara/i sekalian untuk berkenan hadir pada acara
-              resepsi pernikahan kami:
+              Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i
+              sekalian untuk berkenan hadir pada acara pernikahan kami:
             </p>
           </div>
 
-          <!-- Grid Profil Mempelai -->
-          <div
-            class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center text-center"
-          >
-            <!-- Pria -->
-            <div class="space-y-6" data-aos="fade-right">
-              <div class="relative inline-block">
-                <div
-                  class="absolute inset-0 border-2 border-brand rounded-full translate-x-3 translate-y-3 opacity-25"
-                ></div>
-                <img
-                  id="groom-photo"
-                  src=""
-                  class="relative w-56 h-56 mx-auto rounded-full border-4 border-white shadow-2xl object-cover"
-                />
+          <!-- Susunan Profil Mempelai (Zigzag) -->
+          <div class="flex flex-col gap-12 md:gap-20 w-full items-center">
+            <!-- Pria (Foto Kiri, Teks Kanan) -->
+            <div
+              class="flex flex-row items-center w-full gap-4 sm:gap-10"
+              data-aos="fade-right"
+            >
+              <!-- Foto -->
+              <div class="w-1/2 flex justify-end">
+                <div class="relative inline-block">
+                  <div
+                    class="absolute inset-0 border-2 border-brand rounded-full translate-x-2 sm:translate-x-3 translate-y-2 sm:translate-y-3 opacity-25"
+                  ></div>
+                  <img
+                    id="groom-photo"
+                    src=""
+                    class="relative w-32 h-32 sm:w-48 sm:h-48 md:w-56 md:h-56 rounded-full border-4 border-white shadow-2xl object-cover"
+                  />
+                </div>
               </div>
-              <h2
-                id="groom-fullname"
-                class="font-serif text-3xl md:text-4xl text-stone-800 tracking-wide font-semibold"
-              ></h2>
-              <p
-                id="groom-nickname"
-                class="text-brand text-xs font-semibold tracking-[0.2em]"
-              ></p>
-              <div class="w-12 h-[1px] bg-brand/30 mx-auto"></div>
-              <p
-                class="text-stone-500 italic font-light text-sm md:text-base leading-relaxed"
-              >
-                Putra tercinta dari<br /><strong
-                  id="groom-father"
-                  class="text-stone-700 font-semibold italic"
-                ></strong
-                ><br />&amp;
-                <strong
-                  id="groom-mother"
-                  class="text-stone-700 font-semibold italic"
-                ></strong>
-              </p>
+              <!-- Teks (Rata Kiri) -->
+              <div class="w-1/2 text-left space-y-1 sm:space-y-3">
+                <h2
+                  id="groom-fullname"
+                  class="font-serif text-2xl sm:text-3xl md:text-4xl text-stone-800 tracking-wide font-semibold"
+                ></h2>
+                <p
+                  id="groom-nickname"
+                  class="text-brand text-[10px] sm:text-xs font-semibold tracking-[0.2em]"
+                ></p>
+                <div
+                  class="w-8 sm:w-12 h-[1px] bg-brand/30 ml-0 mr-auto my-2 sm:my-4"
+                ></div>
+                <p
+                  class="text-stone-500 italic font-light text-xs sm:text-sm md:text-base leading-relaxed"
+                >
+                  Putra tercinta dari<br /><strong
+                    id="groom-father"
+                    class="text-stone-700 font-semibold italic"
+                  ></strong
+                  ><br />&amp;
+                  <strong
+                    id="groom-mother"
+                    class="text-stone-700 font-semibold italic"
+                  ></strong>
+                </p>
+              </div>
             </div>
 
-            <!-- Wanita -->
-            <div class="space-y-6" data-aos="fade-left">
-              <div class="relative inline-block">
-                <div
-                  class="absolute inset-0 border-2 border-brand rounded-full -translate-x-3 translate-y-3 opacity-25"
-                ></div>
-                <img
-                  id="bride-photo"
-                  src=""
-                  class="relative w-56 h-56 mx-auto rounded-full border-4 border-white shadow-2xl object-cover"
-                />
+            <!-- Wanita (Teks Kiri, Foto Kanan) -->
+            <div
+              class="flex flex-row-reverse items-center w-full gap-4 sm:gap-10"
+              data-aos="fade-left"
+            >
+              <!-- Foto -->
+              <div class="w-1/2 flex justify-start">
+                <div class="relative inline-block">
+                  <div
+                    class="absolute inset-0 border-2 border-brand rounded-full -translate-x-2 sm:-translate-x-3 translate-y-2 sm:translate-y-3 opacity-25"
+                  ></div>
+                  <img
+                    id="bride-photo"
+                    src=""
+                    class="relative w-32 h-32 sm:w-48 sm:h-48 md:w-56 md:h-56 rounded-full border-4 border-white shadow-2xl object-cover"
+                  />
+                </div>
               </div>
-              <h2
-                id="bride-fullname"
-                class="font-serif text-3xl md:text-4xl text-stone-800 tracking-wide font-semibold"
-              ></h2>
-              <p
-                id="bride-nickname"
-                class="text-brand text-xs font-semibold tracking-[0.2em]"
-              ></p>
-              <div class="w-12 h-[1px] bg-brand/30 mx-auto"></div>
-              <p
-                class="text-stone-500 italic font-light text-sm md:text-base leading-relaxed"
-              >
-                Putri tercinta dari<br /><strong
-                  id="bride-father"
-                  class="text-stone-700 font-semibold italic"
-                ></strong
-                ><br />&amp;
-                <strong
-                  id="bride-mother"
-                  class="text-stone-700 font-semibold italic"
-                ></strong>
-              </p>
+              <!-- Teks (Rata Kanan) -->
+              <div class="w-1/2 text-right space-y-1 sm:space-y-3">
+                <h2
+                  id="bride-fullname"
+                  class="font-serif text-2xl sm:text-3xl md:text-4xl text-stone-800 tracking-wide font-semibold"
+                ></h2>
+                <p
+                  id="bride-nickname"
+                  class="text-brand text-[10px] sm:text-xs font-semibold tracking-[0.2em]"
+                ></p>
+                <div
+                  class="w-8 sm:w-12 h-[1px] bg-brand/30 ml-auto mr-0 my-2 sm:my-4"
+                ></div>
+                <p
+                  class="text-stone-500 italic font-light text-xs sm:text-sm md:text-base leading-relaxed"
+                >
+                  Putri tercinta dari<br /><strong
+                    id="bride-father"
+                    class="text-stone-700 font-semibold italic"
+                  ></strong
+                  ><br />&amp;
+                  <strong
+                    id="bride-mother"
+                    class="text-stone-700 font-semibold italic"
+                  ></strong>
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- INFORMASI ACARA & COUNTDOWN (Digabung dalam 1 Section) -->
+      <!-- INFORMASI ACARA -->
       <section class="py-24 relative overflow-hidden" data-aos="fade-up">
         <!-- Ornamen Latar Belakang Section -->
         <svg
@@ -524,7 +577,7 @@
           />
         </svg>
 
-        <!-- BAGIAN 1: KARTU AKAD & RESEPSI -->
+        <!-- KARTU AKAD & RESEPSI -->
         <div
           class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10 mb-24"
         >
@@ -532,7 +585,6 @@
           <div
             class="text-center relative overflow-hidden flex flex-col justify-center"
           >
-            <!-- Ornamen Lengkung Mewah -->
             <svg
               class="absolute top-4 left-4 w-16 h-16 text-brand opacity-40 pointer-events-none"
               viewBox="0 0 100 100"
@@ -618,14 +670,10 @@
                 id="akad-time"
                 class="mb-6 text-stone-500 font-light text-sm tracking-wider"
               ></p>
-
-              <!-- Margin bottom diubah menjadi mb-14 agar tinggi kartu seimbang dengan kartu Resepsi -->
               <p
                 id="akad-address"
                 class="text-stone-600 mb-14 font-light leading-relaxed text-sm"
               ></p>
-
-              <!-- Tombol Simpan Kalender Dihapus -->
             </div>
           </div>
 
@@ -745,87 +793,150 @@
               </button>
             </div>
           </div>
-        </div>
 
-        <!-- BAGIAN 2: COUNTDOWN (Di Bawah Kartu Acara, dalam section yang sama) -->
-        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
-          <h2
-            class="font-serif text-4xl md:text-5xl text-brand italic drop-shadow-sm mb-6"
-          >
-            Menuju Hari Bahagia
-          </h2>
-
-          <div class="flex items-center justify-center gap-3 mb-10">
-            <div class="w-12 h-[1px] bg-brand/40"></div>
-            <div
-              class="w-2 h-2 rounded-full border border-brand/60 rotate-45"
-            ></div>
-            <div class="w-12 h-[1px] bg-brand/40"></div>
-          </div>
-
-          <!-- Barisan Angka Countdown -->
+          <!-- COUNTDOWN (Diperbaiki agar berbaris rapi menyamping) -->
           <div
-            id="countdown"
-            class="flex flex-wrap justify-center items-center gap-3 md:gap-5"
+            class="text-center relative overflow-hidden flex flex-col justify-center py-12 px-6"
           >
-            <!-- Card Hari -->
-            <div
-              class="bg-white/80 backdrop-blur-md px-4 py-5 rounded-2xl shadow-md min-w-[70px] md:min-w-[95px] border border-white/60 flex flex-col items-center"
+            <svg
+              class="absolute top-4 left-4 w-16 h-16 text-brand opacity-40 pointer-events-none"
+              viewBox="0 0 100 100"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
             >
-              <span
-                id="days"
-                class="block text-3xl md:text-5xl font-sans text-brand mb-1 drop-shadow-sm font-medium"
-                >00</span
-              >
-              <span
-                class="font-sans text-[9px] md:text-xs uppercase tracking-[0.2em] text-stone-700 font-semibold"
-                >Hari</span
-              >
-            </div>
+              <path d="M 0,80 C 0,35 35,0 80,0" stroke-linecap="round" />
+              <path d="M 0,55 C 0,25 25,0 55,0" stroke-linecap="round" />
+              <path
+                d="M 15,15 L 18,12 L 21,15 L 18,18 Z"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
+            <svg
+              class="absolute top-4 right-4 w-16 h-16 text-brand opacity-40 pointer-events-none rotate-90"
+              viewBox="0 0 100 100"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M 0,80 C 0,35 35,0 80,0" stroke-linecap="round" />
+              <path d="M 0,55 C 0,25 25,0 55,0" stroke-linecap="round" />
+              <path
+                d="M 15,15 L 18,12 L 21,15 L 18,18 Z"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
+            <svg
+              class="absolute bottom-4 left-4 w-16 h-16 text-brand opacity-40 pointer-events-none -rotate-90"
+              viewBox="0 0 100 100"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M 0,80 C 0,35 35,0 80,0" stroke-linecap="round" />
+              <path d="M 0,55 C 0,25 25,0 55,0" stroke-linecap="round" />
+              <path
+                d="M 15,15 L 18,12 L 21,15 L 18,18 Z"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
+            <svg
+              class="absolute bottom-4 right-4 w-16 h-16 text-brand opacity-40 pointer-events-none rotate-180"
+              viewBox="0 0 100 100"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M 0,80 C 0,35 35,0 80,0" stroke-linecap="round" />
+              <path d="M 0,55 C 0,25 25,0 55,0" stroke-linecap="round" />
+              <path
+                d="M 15,15 L 18,12 L 21,15 L 18,18 Z"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
 
-            <!-- Card Jam -->
-            <div
-              class="bg-white/80 backdrop-blur-md px-4 py-5 rounded-2xl shadow-md min-w-[70px] md:min-w-[95px] border border-white/60 flex flex-col items-center"
-            >
-              <span
-                id="hours"
-                class="block text-3xl md:text-5xl font-sans text-stone-800 mb-1 drop-shadow-sm font-medium"
-                >00</span
-              >
-              <span
-                class="font-sans text-[9px] md:text-xs uppercase tracking-[0.2em] text-stone-700 font-semibold"
-                >Jam</span
-              >
-            </div>
+            <div class="relative z-10 max-w-xl mx-auto w-full">
+              <h3 class="font-serif text-3xl mb-2 text-stone-800 italic">
+                Menuju Hari Bahagia
+              </h3>
 
-            <!-- Card Menit -->
-            <div
-              class="bg-white/80 backdrop-blur-md px-4 py-5 rounded-2xl shadow-md min-w-[70px] md:min-w-[95px] border border-white/60 flex flex-col items-center"
-            >
-              <span
-                id="minutes"
-                class="block text-3xl md:text-5xl font-sans text-stone-800 mb-1 drop-shadow-sm font-medium"
-                >00</span
-              >
-              <span
-                class="font-sans text-[9px] md:text-xs uppercase tracking-[0.2em] text-stone-700 font-semibold"
-                >Menit</span
-              >
-            </div>
+              <div class="flex items-center justify-center gap-2 mb-8">
+                <div class="w-8 h-[1px] bg-brand/40"></div>
+                <div
+                  class="w-1.5 h-1.5 rounded-full border border-brand/60 rotate-45"
+                ></div>
+                <div class="w-8 h-[1px] bg-brand/40"></div>
+              </div>
 
-            <!-- Card Detik -->
-            <div
-              class="bg-white/80 backdrop-blur-md px-4 py-5 rounded-2xl shadow-md min-w-[70px] md:min-w-[95px] border border-white/60 flex flex-col items-center"
-            >
-              <span
-                id="seconds"
-                class="block text-3xl md:text-5xl font-sans text-stone-800 mb-1 drop-shadow-sm font-medium"
-                >00</span
+              <!-- Barisan Kartu Angka (Flexbox Horizontal) -->
+              <div
+                id="countdown"
+                class="flex flex-wrap justify-center items-center gap-3 md:gap-4"
               >
-              <span
-                class="font-sans text-[9px] md:text-xs uppercase tracking-[0.2em] text-stone-700 font-semibold"
-                >Detik</span
-              >
+                <!-- Card Hari -->
+                <div
+                  class="bg-white/80 backdrop-blur-md px-4 py-5 rounded-2xl shadow-md min-w-[70px] md:min-w-[95px] border border-white/60 flex flex-col items-center"
+                >
+                  <span
+                    id="days"
+                    class="block text-3xl md:text-5xl font-sans text-brand mb-1 drop-shadow-sm font-medium"
+                    >00</span
+                  >
+                  <span
+                    class="font-sans text-[9px] md:text-xs uppercase tracking-[0.2em] text-stone-700 font-semibold"
+                    >Hari</span
+                  >
+                </div>
+
+                <!-- Card Jam -->
+                <div
+                  class="bg-white/80 backdrop-blur-md px-4 py-5 rounded-2xl shadow-md min-w-[70px] md:min-w-[95px] border border-white/60 flex flex-col items-center"
+                >
+                  <span
+                    id="hours"
+                    class="block text-3xl md:text-5xl font-sans text-stone-800 mb-1 drop-shadow-sm font-medium"
+                    >00</span
+                  >
+                  <span
+                    class="font-sans text-[9px] md:text-xs uppercase tracking-[0.2em] text-stone-700 font-semibold"
+                    >Jam</span
+                  >
+                </div>
+
+                <!-- Card Menit -->
+                <div
+                  class="bg-white/80 backdrop-blur-md px-4 py-5 rounded-2xl shadow-md min-w-[70px] md:min-w-[95px] border border-white/60 flex flex-col items-center"
+                >
+                  <span
+                    id="minutes"
+                    class="block text-3xl md:text-5xl font-sans text-stone-800 mb-1 drop-shadow-sm font-medium"
+                    >00</span
+                  >
+                  <span
+                    class="font-sans text-[9px] md:text-xs uppercase tracking-[0.2em] text-stone-700 font-semibold"
+                    >Menit</span
+                  >
+                </div>
+
+                <!-- Card Detik -->
+                <div
+                  class="bg-white/80 backdrop-blur-md px-4 py-5 rounded-2xl shadow-md min-w-[70px] md:min-w-[95px] border border-white/60 flex flex-col items-center"
+                >
+                  <span
+                    id="seconds"
+                    class="block text-3xl md:text-5xl font-sans text-stone-800 mb-1 drop-shadow-sm font-medium"
+                    >00</span
+                  >
+                  <span
+                    class="font-sans text-[9px] md:text-xs uppercase tracking-[0.2em] text-stone-700 font-semibold"
+                    >Detik</span
+                  >
+                </div>
+              </div>
             </div>
           </div>
         </div>

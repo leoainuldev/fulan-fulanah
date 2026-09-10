@@ -23,10 +23,10 @@ const WEDDING_DATA = {
 
   // Data Mempelai Wanita
   bride: {
-    fullName: "Fulanah",
-    nickname: "Anah",
-    father: "Bapak Fulan",
-    mother: "Ibu Fulanah",
+    fullName: "Noor Rania Bint Abdullah",
+    nickname: "Rania",
+    father: "Abdullah Bin Hussein",
+    mother: "Rania Al-Yassin",
     photo: "wanita.jpg",
   },
 
